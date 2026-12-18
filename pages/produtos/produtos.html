@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Temperos Thermospice® — Emagreça Comendo!!!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="top-tip-bar">
+        <strong>Cupom de Boas-Vindas:</strong> Use <strong>TERMOGENESE10</strong> no carrinho para 10% de desconto em qualquer frasco ou kit Thermospice®.
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">Emagreça Comendo!!!</span>
+                <span class="brand-sub">Linha Oficial Thermospice®</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="produtos.html" class="nav-link active">Produtos (12)</a>
+                <a href="detalhes.html?id=thermo-red-fire" class="nav-link">Detalhes do Produto</a>
+                <a href="index.html#guia-sinergias" class="nav-link">Guia &amp; Sinergias</a>
+                <a href="carrinho.html" class="nav-cart">
+                    <span>Carrinho</span>
+                    <span class="cart-badge" id="header-cart-badge">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 1.8rem; padding-bottom: 2.5rem;">
+        <section class="section-block" style="margin-top: 0; margin-bottom: 1.6rem;">
+            <div class="section-header" style="margin-bottom: 0;">
+                <div>
+                    <span class="badge badge-primaria" style="margin-bottom: 0.5rem;">Portfólio Abrangente Thermospice®</span>
+                    <h1 style="color: var(--cor-secundaria); font-size: clamp(1.55rem, 2.5vw, 2.1rem); line-height: 1.2;">
+                        Frascos de Temperos Termogênicos &amp; Kits do Programa
+                    </h1>
+                    <p>
+                        Explore todas as 12 combinações em frascos de vidro herméticos de 100g com moedor ajustável de cerâmica e kits completos para as 4 refeições diárias do ciclo de 37 dias.
+                    </p>
+                </div>
+                <a href="carrinho.html" class="btn btn-secondary">Ir para o Carrinho</a>
+            </div>
+        </section>
+
+        <!-- BARRA DE FILTROS E BUSCA -->
+        <section class="filters-bar" aria-label="Filtros do catálogo de produtos">
+            <div class="filters-top">
+                <input type="search" id="filtro-busca" class="input-control" placeholder="Buscar por tempero, ingrediente, prato (ex: cúrcuma, lasanha, café)...">
+                <select id="filtro-cafeina" class="select-control" aria-label="Filtrar por presença de cafeína">
+                    <option value="todos">Todos os horários (Com e Sem Cafeína)</option>
+                    <option value="sem">Sem Cafeína (Liberado à noite/jantar)</option>
+                    <option value="com">Com Cafeína / Estimulantes (Uso até 15h)</option>
+                </select>
+                <select id="filtro-ordenacao" class="select-control" aria-label="Ordenar produtos">
+                    <option value="padrao">Ordenar: Destaques do Programa</option>
+                    <option value="menor-preco">Menor Preço</option>
+                    <option value="maior-preco">Maior Preço</option>
+                    <option value="intensidade">Maior Potência Termogênica</option>
+                </select>
+            </div>
+
+            <div class="category-pills" id="filtro-categorias" role="tablist" aria-label="Categorias de temperos">
+                <button type="button" class="pill-btn active" data-cat="Todos">Todos (12)</button>
+                <button type="button" class="pill-btn" data-cat="Carnes & Massas">Carnes &amp; Massas</button>
+                <button type="button" class="pill-btn" data-cat="Aves & Queijos">Aves &amp; Queijos</button>
+                <button type="button" class="pill-btn" data-cat="Peixes & Vegetarianos">Peixes &amp; Vegetarianos</button>
+                <button type="button" class="pill-btn" data-cat="Cafés & Pré-Treino">Cafés &amp; Pré-Treino</button>
+                <button type="button" class="pill-btn" data-cat="Shots & Chás">Shots &amp; Chás</button>
+                <button type="button" class="pill-btn" data-cat="Kits & Combos">Kits &amp; Combos</button>
+            </div>
+        </section>
+
+        <div class="results-summary">
+            <span id="contador-resultados">Mostrando 12 produtos</span>
+            <button type="button" id="btn-limpar-filtros" class="btn btn-soft btn-sm" style="display: none;">Limpar Filtros</button>
+        </div>
+
+        <div class="products-grid" id="catalogo-grid"></div>
+
+        <div id="estado-vazio" class="section-block" style="display: none; text-align: center;">
+            <h3 style="color: var(--cor-secundaria); margin-bottom: 0.5rem;">Nenhum tempero encontrado com esse filtro</h3>
+            <p style="color: var(--cor-texto-suave); margin-bottom: 1rem;">Tente buscar por outro ingrediente bioativo (ex: Gengibre, Cúrcuma, Canela, Caiena) ou limpar os filtros.</p>
+            <button type="button" id="btn-reset-vazio" class="btn btn-primary">Mostrar Todos os Produtos</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Emagreça Comendo!!! · Thermospice®</h4>
+                    <p>Frascos herméticos de vidro 100g com moedor ajustável de cerâmica, desenvolvidos para o ciclo de 37 dias e 124 receitas termogênicas.</p>
+                </div>
+                <div>
+                    <h4>Navegação Rápida</h4>
+                    <a href="index.html">Página Inicial</a>
+                    <a href="produtos.html">Listagem de Produtos</a>
+                    <a href="detalhes.html?id=thermo-red-fire">Detalhes do Produto</a>
+                    <a href="carrinho.html">Carrinho de Compras</a>
+                </div>
+                <div>
+                    <h4>Regras de Uso</h4>
+                    <p>1 colher de chá por refeição principal.</p>
+                    <p>Frascos com cafeína: consumir até 15h.</p>
+                    <p>Hidratação mínima: 35 ml/kg/dia.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Emagreça Comendo!!! · Thermospice®. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/produtos-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const produtos = window.THERMOSPICE_PRODUTOS || [];
+            const grid = document.getElementById("catalogo-grid");
+            const estadoVazio = document.getElementById("estado-vazio");
+            const contador = document.getElementById("contador-resultados");
+            const inputBusca = document.getElementById("filtro-busca");
+            const selectCafeina = document.getElementById("filtro-cafeina");
+            const selectOrdenacao = document.getElementById("filtro-ordenacao");
+            const botoesCategoria = document.querySelectorAll("#filtro-categorias .pill-btn");
+            const btnLimpar = document.getElementById("btn-limpar-filtros");
+            const btnResetVazio = document.getElementById("btn-reset-vazio");
+
+            let categoriaAtiva = "Todos";
+
+            const normalizar = (str) => (str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            const renderizarLista = () => {
+                const termo = normalizar(inputBusca.value.trim());
+                const filtroCafe = selectCafeina.value;
+                const ordem = selectOrdenacao.value;
+
+                let filtrados = produtos.filter((p) => {
+                    if (categoriaAtiva !== "Todos" && p.categoria !== categoriaAtiva) return false;
+                    if (filtroCafe === "sem" && p.cafeina) return false;
+                    if (filtroCafe === "com" && !p.cafeina) return false;
+
+                    if (termo) {
+                        const textoBusca = normalizar([
+                            p.nome,
+                            p.subtitulo,
+                            p.categoria,
+                            p.descricaoCurta,
+                            p.principiosAtivos.join(" "),
+                            p.ingredientes.join(" "),
+                            p.harmonizacao.join(" ")
+                        ].join(" "));
+                        if (!textoBusca.includes(termo)) return false;
+                    }
+                    return true;
+                });
+
+                if (ordem === "menor-preco") {
+                    filtrados = [...filtrados].sort((a, b) => a.preco - b.preco);
+                } else if (ordem === "maior-preco") {
+                    filtrados = [...filtrados].sort((a, b) => b.preco - a.preco);
+                } else if (ordem === "intensidade") {
+                    filtrados = [...filtrados].sort((a, b) => b.nivelTermogenico - a.nivelTermogenico);
+                }
+
+                const temFiltro = categoriaAtiva !== "Todos" || filtroCafe !== "todos" || termo !== "" || ordem !== "padrao";
+                btnLimpar.style.display = temFiltro ? "inline-flex" : "none";
+
+                contador.textContent = `Mostrando ${filtrados.length} de ${produtos.length} produtos`;
+
+                if (filtrados.length === 0) {
+                    grid.innerHTML = "";
+                    estadoVazio.style.display = "block";
+                } else {
+                    estadoVazio.style.display = "none";
+                    grid.innerHTML = filtrados.map(window.ThermospiceApp.criarCardProdutoHTML).join("");
+                    window.ThermospiceApp.vincularBotoesCarrinho(grid);
+                }
+            };
+
+            const limparFiltros = () => {
+                categoriaAtiva = "Todos";
+                inputBusca.value = "";
+                selectCafeina.value = "todos";
+                selectOrdenacao.value = "padrao";
+                botoesCategoria.forEach((b) => b.classList.toggle("active", b.dataset.cat === "Todos"));
+                renderizarLista();
+            };
+
+            botoesCategoria.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    categoriaAtiva = btn.dataset.cat;
+                    botoesCategoria.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderizarLista();
+                });
+            });
+
+            inputBusca.addEventListener("input", renderizarLista);
+            selectCafeina.addEventListener("change", renderizarLista);
+            selectOrdenacao.addEventListener("change", renderizarLista);
+            btnLimpar.addEventListener("click", limparFiltros);
+            btnResetVazio.addEventListener("click", limparFiltros);
+
+            renderizarLista();
+        });
+    </script>
+</body>
+
+</html>
+
+
+

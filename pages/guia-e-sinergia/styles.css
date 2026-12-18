@@ -1,0 +1,4 @@
+/* Estilos complementares para o guia de sinergias */
+.section-block + .section-block { margin-top: 2rem; }
+
+

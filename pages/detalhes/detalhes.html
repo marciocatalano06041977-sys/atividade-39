@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto — Emagreça Comendo!!! · Thermospice®</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="top-tip-bar">
+        <strong>Embalagem Original Thermospice®:</strong> Frascos de vidro herméticos com moedor ajustável de cerâmica.
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../../index.html" class="brand">
+                <span class="brand-title">Emagreça Comendo!!!</span>
+                <span class="brand-sub">Linha Oficial Thermospice®</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../produtos/produtos.html" class="nav-link">Produtos</a>
+                <a href="detalhes.html?id=thermo-red-fire" class="nav-link active">Detalhes</a>
+                <a href="../guia-e-sinergia/sinergia.html" class="nav-link">Guia &amp; Sinergias</a>
+                <a href="../carrinho-De-Compras/carrinho.html" class="nav-cart">
+                    <span>Carrinho</span>
+                    <span class="cart-badge" id="header-cart-badge">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 3rem;">
+        <nav class="breadcrumb">
+            <a href="../../index.html">Home</a> ›
+            <a href="../produtos/produtos.html">Produtos</a> ›
+            <strong id="bread-nome">Carregando...</strong>
+        </nav>
+
+        <section class="detail-layout">
+            <div class="detail-gallery">
+                <div class="detail-main-img">
+                    <img id="detalhe-img-principal" src="" alt="">
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="badge badge-primaria" id="detalhe-categoria"></span>
+                    <span class="badge" id="detalhe-tag"></span>
+                    <span class="badge" id="detalhe-cafeina"></span>
+                </div>
+
+                <h1 id="detalhe-nome"></h1>
+                <p id="detalhe-subtitulo" style="color: var(--cor-texto-suave);"></p>
+                <p id="detalhe-descricao"></p>
+
+                <div class="detail-price-box">
+                    <div class="detail-price" id="detalhe-preco"></div>
+                    <span id="detalhe-parcela" style="font-size:0.85rem; color:var(--cor-texto-suave);"></span>
+                </div>
+
+                <div class="detail-buy-row">
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn" id="btn-menos">-</button>
+                        <strong id="detalhe-qtd">1</strong>
+                        <button type="button" class="qty-btn" id="btn-mais">+</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btn-add-detalhe">Adicionar ao Carrinho</button>
+                    <button type="button" class="btn btn-secondary" id="btn-comprar-agora">Comprar Agora</button>
+                </div>
+
+                <ul class="specs-list">
+                    <li><strong>Embalagem</strong><span id="spec-embalagem"></span></li>
+                    <li><strong>Princípios Ativos</strong><span id="spec-ativos"></span></li>
+                    <li><strong>Intensidade</strong><span id="spec-intensidade"></span></li>
+                    <li><strong>Horário Ideal</strong><span id="spec-horario"></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="tabs-header">
+                <button type="button" class="tab-btn active" data-tab="ciencia">Ingredientes &amp; Ciência</button>
+                <button type="button" class="tab-btn" data-tab="uso">Como Usar &amp; Book Menu</button>
+                <button type="button" class="tab-btn" data-tab="seguranca">Segurança &amp; Contraindicações</button>
+            </div>
+            <div class="tab-panel active" id="tab-ciencia"><ul id="lista-ingredientes" style="padding-left:1.2rem;"></ul></div>
+            <div class="tab-panel" id="tab-uso"><p id="texto-como-usar"></p><ul id="lista-harmonizacao" style="padding-left:1.2rem; margin-top:0.6rem;"></ul></div>
+            <div class="tab-panel" id="tab-seguranca"><p id="texto-contra"></p></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">&copy; 2026 Emagreça Comendo!!! · Thermospice®. Todos os direitos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="../../sessao.js"></script>
+    <script src="detalhes.js"></script>
+</body>
+
+</html>
+
+

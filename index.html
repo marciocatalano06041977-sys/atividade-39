@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emagreça Comendo!!! · Thermospice® — Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="top-tip-bar">
+        <strong>Dica de Ouro (Dias 01 a 13):</strong> Mantenha a ingestão mínima de <strong>3 litros de
+            água/dia</strong> (ou 35 ml/kg) para potencializar a diurese e a ação dos condimentos termogênicos
+        Thermospice®.
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <a href="pages/produtos/produtos.html">Catálogo de Produtos (12)</a>
+                <a href="pages/guia-e-sinergia/sinergia.html">Guia &amp; Sinergias</a>
+                <a href="pages/bootstrap/bootstrap.html">Componentes Bootstrap</a>
+                <a href="pages/login/login.html">Entrar</a>
+                <a href="pages/cadastro/cadastro.html">Cadastrar</a>
+                <a href="pages/recuperacao-De-Senha/esqueci-Senha.html">Esqueci minha senha</a>
+                <a href="pages/carrinho-De-Compras/carrinho.html">Carrinho de Compras</a>
+                <a href="pages/detalhes/detalhes.html?id=thermo-red-fire" class="nav-link">Detalhes</a>
+                <span class="brand-title">Emagreça Comendo!!!</span>
+                <span class="brand-sub">Linha Oficial Thermospice®</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="pages\produtos\produtos.html" class="nav-link">Produtos (12)</a>
+                <a href="pages/detalhes/detalhes.html?id=thermo-red-fire" class="nav-link">Detalhes</a>
+                <a href="pages\guia-e-sinergia\sinergia.html" class="nav-link">Guia &amp; Sinergias</a>
+                <a href="pages\bootstrap\bootstrap.html" class="nav-link">Bootstrap</a>
+                <a href="pages\carrinho-De-Compras\carrinho.html" class="nav-cart">
+                    <span>Carrinho</span>
+                    <span class="cart-badge" id="header-cart-badge">0</span>
+                </a>
+                <a href="pages\login\login.html" class="nav-link" id="link-login">Entrar</a>
+                <a href="pages\cadastro\cadastro.html" class="nav-link" id="link-cadastro">Cadastrar</a>
+                <span id="boas-vindas-usuario"
+                    style="display: none; font-weight: 700; color: var(--cor-secundaria);"></span>
+                <button type="button" id="btn-sair" class="btn btn-secondary btn-sm"
+                    style="display: none;">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 3rem;">
+        <!-- HERO BANNER -->
+        <section class="hero-banner" aria-label="Banner principal Thermospice">
+            <div class="hero-content">
+                <span class="hero-eyebrow">Densidade Nutricional Adaptada &amp; Termogênese Ativa</span>
+                <h1>Temperos Termogênicos 100% Naturais com Moedor Cerâmico Ajustável</h1>
+                <p>
+                    Esqueça as dietas restritivas e pratos sem graça. Cada frasco hermético de
+                    <strong>100g da Linha Thermospice®</strong> preserva os óleos essenciais de especiarias puras —
+                    <strong>Capsaicina, Curcumina, Piperina, Gingerol, Cinamaldeído e Catequinas</strong> — para
+                    transformar lasanhas funcionais, nhoques recheados, cafés e shots em aliados da queima de gordura.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>+5% a +15%</strong>
+                        <span>Apoio ao gasto calórico diário</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>100g Hermético</strong>
+                        <span>Vidro + moedor de cerâmica</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>12 Combinações</strong>
+                        <span>Do café pré-treino ao jantar</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="pages/produtos/produtos.html" class="btn btn-primary">Explorar Todos os Frascos</a>
+                    <a href="pages/guia-e-sinergia/sinergia.html" class="btn btn-outline">Ver Guia &amp; Sinergias</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-card">
+                    <img src="pages/assets/lasanha1.jpg" alt="Lasanha funcional com temperos Thermospice">
+                    <div class="hero-image-caption">
+                        <span>Almoço com Lasanha Diária · Ciclo 37 Dias</span>
+                        <a href="pages/detalhes/detalhes.html?id=kit-trio-classico-thermospice"
+                            class="badge badge-primaria">Ver Trio →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VITRINE DE DESTAQUES -->
+        <section class="section-block alt">
+            <div class="section-header">
+                <div>
+                    <h2>Portfólio em Destaque — Frascos &amp; Kits Thermospice®</h2>
+                    <p>Conheça os três clássicos do Book Menu e adicione diretamente ao seu carrinho.</p>
+                </div>
+                <a href="pages/produtos/produtos.html" class="btn btn-secondary">Ver Catálogo Completo (12)</a>
+            </div>
+            <div class="products-grid" id="home-destaques-grid"></div>
+        </section>
+
+        <!-- MÉTODO E REGRAS DE OURO -->
+        <section class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2>O Método Emagreça Comendo!!! &amp; As 3 Regras de Ouro</h2>
+                    <p>Para emagrecer de forma definitiva, realize as 4 refeições diárias recomendadas com temperos
+                        ativos.</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <article class="info-card">
+                    <span class="badge badge-primaria">Regra de Ouro #1</span>
+                    <h3>Nunca Pule Refeições</h3>
+                    <p>O jejum forçado reduz a taxa metabólica. Faça Café da Manhã e Tarde reforçados, Almoço com
+                        Lasanha Diária e Jantar com Nhoque Recheado.</p>
+                </article>
+                <article class="info-card">
+                    <span class="badge badge-primaria">Regra de Ouro #2</span>
+                    <h3>1 Colher de Chá por Prato</h3>
+                    <p>Todos os almoços e jantares recebem 1 colher de chá do condimento indicado no Book Menu, moído na
+                        hora.</p>
+                </article>
+                <article class="info-card">
+                    <span class="badge badge-primaria">Regra de Ouro #3</span>
+                    <h3>Variedade &amp; Saciedade</h3>
+                    <p>Alterar os sabores diariamente evita a adaptação do paladar e estimula os hormônios de saciedade
+                        (<strong>PYY e GLP-1</strong>).</p>
+                </article>
+            </div>
+
+            <div class="destaque-box mt-4">
+                <strong>Jornada em 3 Fases (Ciclo de 37 Dias):</strong>
+                <strong>Dias 01 a 13 (35%)</strong> — Adaptação Metabólica ·
+                <strong>Dias 14 a 26 (70%)</strong> — Fase Intermediária ·
+                <strong>Dias 27 a 37 (100%)</strong> — Consolidação do Ciclo.
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Emagreça Comendo!!! · Thermospice®</h4>
+                    <p>Frascos herméticos de vidro 100g com moedor ajustável de cerâmica para o ciclo de 37 dias.</p>
+                </div>
+                <div>
+                    <h4>Navegação Rápida</h4>
+                    <a href="index.html">Página Inicial</a>
+                    <a href="pages/produtos/produtos.html">Catálogo de Produtos (12)</a>
+                    <a href="pages/guia-e-sinergia/sinergia.html">Guia &amp; Sinergias</a>
+                    <a href="pages/bootstrap/bootstrap.html">Componentes Bootstrap</a>
+                </div>
+                <div>
+                    <h4>Conta &amp; Pedidos</h4>
+                    <a href="pages/login/login.html">Entrar</a>
+                    <a href="pages/cadastro/cadastro.html">Cadastrar</a>
+                    <a href="pages/recuperacao-De-Senha/esqueci-Senha.html">Esqueci minha senha</a>
+                    <a href="pages/carrinho-De-Compras/carrinho.html">Carrinho de Compras</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Emagreça Comendo!!! · Thermospice®. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="sessao.js"></script>
+</body>
+
+</html>

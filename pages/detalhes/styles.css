@@ -1,0 +1,5 @@
+/* Estilos complementares específicos da página de detalhes */
+.detail-layout { margin-top: 0.5rem; }
+.tab-panel ul { display: flex; flex-direction: column; gap: 0.45rem; }
+
+

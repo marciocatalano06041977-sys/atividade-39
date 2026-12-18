@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras — Emagreça Comendo!!! · Thermospice®</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <div class="top-tip-bar">
+        <strong>Frete Grátis:</strong> Em pedidos acima de <strong>R$ 250,00</strong> ou na compra de qualquer Kit Thermospice®. Cupom: <strong>TERMOGENESE10</strong>.
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-title">Emagreça Comendo!!!</span>
+                <span class="brand-sub">Linha Oficial Thermospice®</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="produtos.html" class="nav-link">Produtos (12)</a>
+                <a href="detalhes.html?id=thermo-red-fire" class="nav-link">Detalhes do Produto</a>
+                <a href="index.html#guia-sinergias" class="nav-link">Guia &amp; Sinergias</a>
+                <a href="carrinho.html" class="nav-cart">
+                    <span>Carrinho</span>
+                    <span class="cart-badge" id="header-cart-badge">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 1.8rem; padding-bottom: 3rem;">
+        <section class="section-block" style="margin-top: 0;">
+            <div class="section-header">
+                <div>
+                    <h1 style="color: var(--cor-secundaria); font-size: 1.8rem;">Seu Carrinho de Temperos Thermospice®</h1>
+                    <p>Revise os frascos selecionados para o seu ciclo de 37 dias e finalize o pedido.</p>
+                </div>
+                <button type="button" id="btn-limpar-carrinho" class="btn btn-soft btn-sm">Limpar Carrinho</button>
+            </div>
+
+            <div id="pedido-confirmado-box" class="destaque-box" style="display: none; margin-bottom: 1.2rem;">
+                <h3 style="margin-bottom: 0.35rem;">Pedido Confirmado com Sucesso!</h3>
+                <p id="pedido-confirmado-msg"></p>
+                <a href="produtos.html" class="btn btn-primary btn-sm" style="margin-top: 0.75rem;">Continuar Explorando o Catálogo</a>
+            </div>
+
+            <div id="carrinho-vazio" style="display: none; text-align: center; padding: 2.5rem 1rem;">
+                <h3 style="color: var(--cor-secundaria); margin-bottom: 0.5rem;">Seu carrinho está vazio</h3>
+                <p style="color: var(--cor-texto-suave); margin-bottom: 1.25rem;">Escolha seus frascos de temperos termogênicos ou comece pelo Kit Trio Clássico.</p>
+                <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+                    <a href="produtos.html" class="btn btn-primary">Explorar Catálogo Completo</a>
+                    <a href="detalhes.html?id=kit-trio-classico-thermospice" class="btn btn-outline">Ver Kit Trio Clássico</a>
+                </div>
+            </div>
+
+            <div class="cart-layout" id="carrinho-conteudo">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Frasco / Kit</th>
+                                <th>Unitário</th>
+                                <th>Qtd</th>
+                                <th>Subtotal</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-carrinho"></tbody>
+                    </table>
+                </div>
+
+                <aside class="info-card" style="background-color: var(--cor-base);">
+                    <h3>Resumo do Pedido</h3>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+                        <span>Itens selecionados:</span>
+                        <strong id="resumo-itens">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+                        <span>Subtotal:</span>
+                        <strong id="resumo-subtotal">R$ 0,00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+                        <span>Desconto (cupom):</span>
+                        <strong id="resumo-desconto" style="color: var(--cor-primaria);">- R$ 0,00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.92rem;">
+                        <span>Frete estimado:</span>
+                        <strong id="resumo-frete">R$ 0,00</strong>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;">
+                        <input type="text" id="input-cupom" class="input-control" placeholder="Cupom: TERMOGENESE10" style="padding: 0.55rem 0.85rem;">
+                        <button type="button" id="btn-aplicar-cupom" class="btn btn-soft btn-sm">Aplicar</button>
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid var(--cor-borda); margin: 0.4rem 0;">
+
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <strong style="color: var(--cor-secundaria);">Total:</strong>
+                        <span id="resumo-total" style="font-size: 1.6rem; font-weight: 800; color: var(--cor-primaria);">R$ 0,00</span>
+                    </div>
+
+                    <button type="button" id="btn-finalizar" class="btn btn-primary" style="width: 100%; margin-top: 0.4rem;">Finalizar Pedido</button>
+                    <a href="produtos.html" class="btn btn-outline btn-sm" style="width: 100%;">Adicionar Mais Temperos</a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Emagreça Comendo!!! · Thermospice®</h4>
+                    <p>Frascos herméticos de vidro 100g com moedor ajustável de cerâmica.</p>
+                </div>
+                <div>
+                    <h4>Navegação Rápida</h4>
+                    <a href="index.html">Página Inicial</a>
+                    <a href="produtos.html">Listagem de Produtos (12)</a>
+                    <a href="detalhes.html?id=thermo-red-fire">Detalhes do Produto</a>
+                </div>
+                <div>
+                    <h4>Atendimento</h4>
+                    <p>Dúvidas sobre harmonização no Book Menu? Consulte a página de detalhes de cada frasco.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Emagreça Comendo!!! · Thermospice®. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/produtos-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let cupomAtivo = false;
+
+            const tbody = document.getElementById("tbody-carrinho");
+            const vazioEl = document.getElementById("carrinho-vazio");
+            const conteudoEl = document.getElementById("carrinho-conteudo");
+            const btnLimpar = document.getElementById("btn-limpar-carrinho");
+            const confirmBox = document.getElementById("pedido-confirmado-box");
+            const confirmMsg = document.getElementById("pedido-confirmado-msg");
+
+            const renderizar = () => {
+                const carrinho = window.ThermospiceApp.obterCarrinho();
+                if (carrinho.length === 0) {
+                    vazioEl.style.display = "block";
+                    conteudoEl.style.display = "none";
+                    btnLimpar.style.display = "none";
+                    return;
+                }
+
+                vazioEl.style.display = "none";
+                conteudoEl.style.display = "grid";
+                btnLimpar.style.display = "inline-flex";
+
+                let totalItens = 0;
+                let subtotal = 0;
+
+                tbody.innerHTML = carrinho.map((item, idx) => {
+                    const linhaSubtotal = item.preco * item.quantidade;
+                    totalItens += item.quantidade;
+                    subtotal += linhaSubtotal;
+                    return `
+                        <tr>
+                            <td>
+                                <div class="cart-item-row">
+                                    <img src="${item.imagem}" alt="${item.nome}">
+                                    <div>
+                                        <a href="detalhes.html?id=${encodeURIComponent(item.id)}" style="font-weight: 700; color: var(--cor-secundaria);">${item.nome}</a>
+                                        <div style="font-size: 0.78rem; color: var(--cor-texto-suave);">${item.peso || "100g"}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${window.ThermospiceApp.formatarMoeda(item.preco)}</td>
+                            <td>
+                                <div class="qty-control" style="padding: 0.2rem 0.45rem; gap: 0.45rem;">
+                                    <button type="button" class="qty-btn btn-qtd" data-idx="${idx}" data-delta="-1" style="width:26px;height:26px;">-</button>
+                                    <strong style="min-width:18px;text-align:center;">${item.quantidade}</strong>
+                                    <button type="button" class="qty-btn btn-qtd" data-idx="${idx}" data-delta="1" style="width:26px;height:26px;">+</button>
+                                </div>
+                            </td>
+                            <td><strong>${window.ThermospiceApp.formatarMoeda(linhaSubtotal)}</strong></td>
+                            <td>
+                                <button type="button" class="btn btn-soft btn-sm btn-rem" data-idx="${idx}">Remover</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+
+                const desconto = cupomAtivo ? subtotal * 0.1 : 0;
+                const posDesconto = subtotal - desconto;
+                const frete = posDesconto >= 250 ? 0 : 19.90;
+                const totalFinal = posDesconto + frete;
+
+                document.getElementById("resumo-itens").textContent = String(totalItens);
+                document.getElementById("resumo-subtotal").textContent = window.ThermospiceApp.formatarMoeda(subtotal);
+                document.getElementById("resumo-desconto").textContent = `- ${window.ThermospiceApp.formatarMoeda(desconto)}`;
+                document.getElementById("resumo-frete").textContent = frete === 0 ? "Grátis" : window.ThermospiceApp.formatarMoeda(frete);
+                document.getElementById("resumo-total").textContent = window.ThermospiceApp.formatarMoeda(totalFinal);
+
+                tbody.querySelectorAll(".btn-qtd").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.dataset.idx);
+                        const delta = Number(btn.dataset.delta);
+                        const atual = window.ThermospiceApp.obterCarrinho();
+                        if (!atual[idx]) return;
+                        atual[idx].quantidade += delta;
+                        if (atual[idx].quantidade <= 0) atual.splice(idx, 1);
+                        window.ThermospiceApp.salvarCarrinho(atual);
+                        renderizar();
+                    });
+                });
+
+                tbody.querySelectorAll(".btn-rem").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.dataset.idx);
+                        const atual = window.ThermospiceApp.obterCarrinho();
+                        atual.splice(idx, 1);
+                        window.ThermospiceApp.salvarCarrinho(atual);
+                        renderizar();
+                    });
+                });
+            };
+
+            btnLimpar.addEventListener("click", () => {
+                window.ThermospiceApp.salvarCarrinho([]);
+                renderizar();
+            });
+
+            document.getElementById("btn-aplicar-cupom").addEventListener("click", () => {
+                const cod = (document.getElementById("input-cupom").value || "").trim().toUpperCase();
+                if (cod === "TERMOGENESE10") {
+                    cupomAtivo = true;
+                    window.ThermospiceApp.mostrarToast("Cupom <strong>TERMOGENESE10</strong> aplicado (10% OFF)!");
+                    renderizar();
+                } else {
+                    cupomAtivo = false;
+                    window.ThermospiceApp.mostrarToast("Cupom inválido. Tente <strong>TERMOGENESE10</strong>.");
+                    renderizar();
+                }
+            });
+
+            document.getElementById("btn-finalizar").addEventListener("click", () => {
+                const carrinho = window.ThermospiceApp.obterCarrinho();
+                if (carrinho.length === 0) return;
+                const totalTxt = document.getElementById("resumo-total").textContent;
+                const qtdTotal = carrinho.reduce((acc, i) => acc + i.quantidade, 0);
+                window.ThermospiceApp.salvarCarrinho([]);
+                confirmMsg.textContent = `Recebemos seu pedido com ${qtdTotal} item(ns) no valor total de ${totalTxt}. Lembre-se de seguir as 3 Regras de Ouro e manter a hidratação de 35 ml/kg/dia!`;
+                confirmBox.style.display = "block";
+                renderizar();
+            });
+
+            renderizar();
+        });
+    </script>
+</body>
+
+</html>
+
+
+
